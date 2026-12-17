@@ -1,6 +1,28 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <!-- Google tag (gtag.js) with Consent Mode -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+    window.analyticsChoice = null;
+    try {
+      window.analyticsChoice = localStorage.getItem('analyticsConsent');
+    } catch {}
+    if (window.analyticsChoice === 'granted') {
+      gtag('consent', 'update', {analytics_storage: 'granted'});
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-61N33EZK1K');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-61N33EZK1K"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Modern Group | Specialized Manufacturing Network</title>
@@ -10,8 +32,8 @@
   </script>
   <meta name="description" content="Modern Group connects MDHI, MMEC and MEEM across four focused manufacturing product lines.">
   <link rel="icon" href="assets/images/favicon.ico">
-  <link rel="stylesheet" href="assets/styles.css?v=static-navigation-1">
-  <script defer src="assets/site.js?v=static-navigation-1"></script><link rel="stylesheet" href="assets/home.css?v=factory-info-1">
+  <link rel="stylesheet" href="assets/styles.css?v=consent-1">
+  <script defer src="assets/site.js?v=consent-1"></script><link rel="stylesheet" href="assets/home.css?v=factory-info-1">
 </head>
 <body class="home">
 <header class="site-header "><a class="brand" href="index.html" aria-label="Modern Group home"><span class="brand-surface"><img src="assets/images/logo-white.webp" alt="Modern Group" width="598" height="115"></span></a><button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="primary-nav" aria-expanded="false"><span></span><span></span><span></span></button><nav id="primary-nav" aria-label="Primary navigation"><a class="active-nav" href="index.html">Home</a><a class="" href="about/index.html">About</a><a class="" href="companies-locations/index.html">Companies & Locations</a><a class="" href="product-portfolio/index.html">Product Portfolio</a><div class="nav-menu" data-menu-label="Quality &amp; HSE"><a class="" href="quality-hse/index.html">Quality & HSE</a><button class="nav-menu-toggle" type="button" aria-label="Open Quality &amp; HSE submenu" aria-expanded="false" aria-controls="quality-submenu"><span aria-hidden="true"></span></button><div class="nav-submenu" id="quality-submenu"><a href="quality-hse/index.html">Quality &amp; HSE Overview</a><a href="quality-hse/certificates/index.html">Certificates</a></div></div><div class="nav-menu" data-menu-label="Contact"><a class="" href="contact/index.html">Contact</a><button class="nav-menu-toggle" type="button" aria-label="Open Contact submenu" aria-expanded="false" aria-controls="contact-submenu"><span aria-hidden="true"></span></button><div class="nav-submenu" id="contact-submenu"><a href="contact/index.html">Contact &amp; Enquiries</a><a href="faq/index.html">FAQ</a></div></div></nav><div class="header-tools"><a class="header-cta" href="contact/index.html">Start an enquiry</a></div></header>
@@ -82,6 +104,13 @@
 <section class="principles section-shell section-muted principles--illustrated" id="how-we-work" aria-labelledby="how-we-work-title"><div class="section-heading"><div class="section-label"><span>05</span> How we work</div><h2 id="how-we-work-title">One point of entry.<br>The right company takes responsibility.</h2></div><div class="principle-grid"><article><div class="principle-card-top"><span>01</span><img class="principle-icon" src="assets/images/work-route.svg" alt="" aria-hidden="true" width="72" height="72" loading="lazy" decoding="async"></div><h3>Route by scope</h3><p>We identify the product line and connect the enquiry with the relevant operating company.</p></article><article><div class="principle-card-top"><span>02</span><img class="principle-icon" src="assets/images/work-responsibility.svg" alt="" aria-hidden="true" width="72" height="72" loading="lazy" decoding="async"></div><h3>Clarify responsibility</h3><p>Proposals, contracts and project obligations are issued by the company undertaking the work.</p></article><article><div class="principle-card-top"><span>03</span><img class="principle-icon" src="assets/images/work-coordinate.svg" alt="" aria-hidden="true" width="72" height="72" loading="lazy" decoding="async"></div><h3>Coordinate where useful</h3><p>When a project crosses capabilities, the companies can coordinate communication across the network.</p></article></div></section>
 <section class="contact-section" id="contact"><div class="section-shell"><div><p class="eyebrow">Start with Modern Group</p><h2>Tell us what you need to manufacture.</h2><p>Choose one of the four product lines.<br>Modern Group receives enquiries centrally and coordinates with the relevant operating company.<br><a class="closing-faq" href="faq/index.html#panel-group">Read the Group &amp; Companies FAQ <span aria-hidden="true">→</span></a></p></div><div class="contact-links"><a href="contact/index.html?product=Structural%20Steel#enquiry-form"><b>Structural Steel</b><span>MDHI + MMEC →</span></a><a href="contact/index.html?product=Modular%20Plants#enquiry-form"><b>Modular Plants</b><span>MMEC →</span></a><a href="contact/index.html?product=HRSG%20Pressure%20Parts#enquiry-form"><b>HRSG Pressure Parts</b><span>MEEM →</span></a><a href="contact/index.html?product=Air-Cooled%20Heat%20Exchangers#enquiry-form"><b>Air-Cooled Heat Exchangers</b><span>MEEM →</span></a></div></div></section>
 </main>
-<footer><div class="footer-brand"><span class="brand-surface"><img src="assets/images/logo-white.webp" alt="Modern Group" width="598" height="115"></span></div><p>Modern Group is a commercial brand and is not a separate incorporated legal entity.<br>Contracts, certifications and legal obligations are held by the relevant operating company.</p><div><a href="faq/index.html">FAQ</a><a href="legal-notice/index.html">Legal</a><a href="privacy/index.html">Privacy</a></div></footer>
+<footer><div class="footer-brand"><span class="brand-surface"><img src="assets/images/logo-white.webp" alt="Modern Group" width="598" height="115"></span></div><p>Modern Group is a commercial brand and is not a separate incorporated legal entity.<br>Contracts, certifications and legal obligations are held by the relevant operating company.</p><div><a href="faq/index.html">FAQ</a><a href="legal-notice/index.html">Legal</a><a href="privacy/index.html">Privacy</a><a id="cookie-settings" href="#cookie-banner">Cookie Settings</a></div></footer>
+<aside id="cookie-banner" aria-label="Analytics cookies" hidden>
+  <p><span>Cookie Preferences</span>With your consent, we use analytics cookies to measure traffic and improve website performance. Learn more in our <a href="privacy/index.html">Privacy Policy</a>.</p>
+  <div>
+    <button type="button" value="granted">Accept</button>
+    <button type="button" value="denied">Reject</button>
+  </div>
+</aside>
 </body>
 </html>

@@ -292,3 +292,37 @@
     applyTransform();
   });
 })();
+
+(() => {
+  const banner = document.getElementById('cookie-banner');
+  const settings = document.getElementById('cookie-settings');
+  if (!banner || !settings) return;
+  banner.hidden = ['granted', 'denied'].includes(window.analyticsChoice);
+  let reopened = false;
+
+  function update(choice) {
+    window.analyticsChoice = choice;
+    gtag('consent', 'update', {analytics_storage: choice || 'denied'});
+    try {
+      if (choice) localStorage.setItem('analyticsConsent', choice);
+      else localStorage.removeItem('analyticsConsent');
+    } catch {
+      // Honor the choice for this page when storage is blocked.
+    }
+  }
+
+  settings.addEventListener('click', event => {
+    event.preventDefault();
+    update(null);
+    reopened = true;
+    banner.hidden = false;
+    banner.querySelector('button').focus({preventScroll: true});
+  });
+  banner.querySelectorAll('button').forEach(button => {
+    button.addEventListener('click', () => {
+      update(button.value);
+      banner.hidden = true;
+      if (reopened) settings.focus({preventScroll: true});
+    });
+  });
+})();
