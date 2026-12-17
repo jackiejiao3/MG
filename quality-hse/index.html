@@ -1,14 +1,36 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <!-- Google tag (gtag.js) with Consent Mode -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+    window.analyticsChoice = null;
+    try {
+      window.analyticsChoice = localStorage.getItem('analyticsConsent');
+    } catch {}
+    if (window.analyticsChoice === 'granted') {
+      gtag('consent', 'update', {analytics_storage: 'granted'});
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-61N33EZK1K');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-61N33EZK1K"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Quality &amp; HSE | Modern Group</title>
   <link rel="canonical" href="https://www.modernhig.com/quality-hse/index.html">
   <meta name="description" content="Our approach to quality, health, safety and the environment: clear responsibility, risk assessment, occupational health and resource-efficient operations.">
   <link rel="icon" href="../assets/images/favicon.ico">
-  <link rel="stylesheet" href="../assets/styles.css?v=static-navigation-1">
-  <script defer src="../assets/site.js?v=static-navigation-1"></script>
+  <link rel="stylesheet" href="../assets/styles.css?v=consent-1">
+  <script defer src="../assets/site.js?v=consent-1"></script>
   <link rel="stylesheet" href="../assets/quality-hse.css?v=hero-spacing-1">
   <script defer src="../assets/quality-hse.js"></script>
 </head>
@@ -22,6 +44,13 @@
 <section class="qh-hse" id="hse-principles" aria-labelledby="hse-heading"><div class="qh-width"><div class="qh-section-heading"><div><p class="qh-kicker">02 / Health, safety &amp; environment</p><h2 id="hse-heading">Care beyond<br><em>the finished product.</em></h2></div><p>Protecting people starts with understanding workplace risks.<br>Training, emergency preparedness and responsible resource use support safer, more sustainable operations.</p></div><div class="qh-hse-grid"><article class="qh-hse-card qh-safety"><div class="qh-hse-card-top"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M9 31v-6a15 15 0 0 1 30 0v6M6 31h36v7H6zM24 9v17M14 14v8M34 14v8"/></svg><span>01</span></div><p class="qh-kicker">Occupational health & safety</p><h3>Protect people.</h3><p class="qh-hse-copy">Preventing harm is the priority. Risk assessment, occupational health surveillance and monitoring of workplace hazards help protect employees throughout daily operations.</p><ul><li>Harm prevention</li><li>Occupational health</li><li>Workplace monitoring</li></ul><figure class="qh-photo"><img src="../assets/images/quality-hse-protect-people.webp" alt="People &amp; safe working practices" loading="lazy"><figcaption>People &amp; safe working practices</figcaption></figure></article><article class="qh-hse-card qh-improve"><div class="qh-hse-card-top"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M37 17a15 15 0 0 0-25-4l-5 5m0-9v9h9M11 31a15 15 0 0 0 25 4l5-5m0 9v-9h-9"/><path d="m18 24 4 4 8-9"/></svg><span>02</span></div><p class="qh-kicker">Training & emergency preparedness</p><h3>Prepare. Train. Respond.</h3><p class="qh-hse-copy">Training in workshop and fire safety, environmental incidents and spill response helps teams understand their responsibilities. Practical preparation and clear response plans support effective action when an emergency occurs.</p><ul><li>Workshop &amp; fire safety</li><li>Emergency preparedness</li><li>Spill response</li></ul><figure class="qh-photo"><img src="../assets/images/quality-hse-prepare-train-respond.webp" alt="Safety training &amp; team communication" loading="lazy"><figcaption>Safety training &amp; team communication</figcaption></figure></article><article class="qh-hse-card qh-environment"><div class="qh-hse-card-top"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M12 35C2 17 25 9 40 8c0 18-5 31-20 31M9 41l22-22M19 31l-1-10M25 25l10 1"/></svg><span>03</span></div><p class="qh-kicker">Environmental protection</p><h3>Use resources wisely.</h3><p class="qh-hse-copy">Use energy and water efficiently, control emissions and reduce manufacturing waste. Recycling, material reuse and responsible handling of hazardous waste help limit the environmental impact of operations.</p><ul><li>Energy efficiency</li><li>Emission reduction</li><li>Waste treatment</li></ul><figure class="qh-photo"><img src="../assets/images/quality-hse-resources.webp" alt="Environmental practices on site" loading="lazy"><figcaption>Environmental practices on site</figcaption></figure></article></div></div></section>
 <section class="qh-contact"><div class="qh-width qh-contact-layout"><div><p class="qh-kicker">Connect with the responsible company</p><h2>Have a quality or HSE question?</h2><p>Tell us about your quality, workplace safety or environmental requirements.<br>We will connect you with the responsible operating company.<br><a class="closing-faq" href="../faq/index.html#panel-quality">Read the Quality &amp; Responsibility FAQ <span aria-hidden="true">→</span></a></p></div><a class="qh-button qh-button-gold" href="../contact/index.html">Start a conversation <span aria-hidden="true">↗</span></a></div></section>
 </main>
-<footer><div class="footer-brand"><span class="brand-surface"><img src="../assets/images/logo-white.webp" alt="Modern Group" width="598" height="115"></span></div><p>Modern Group is a commercial brand and is not a separate incorporated legal entity.<br>Contracts, certifications and legal obligations are held by the relevant operating company.</p><div><a href="../faq/index.html">FAQ</a><a href="../legal-notice/index.html">Legal</a><a href="../privacy/index.html">Privacy</a></div></footer>
+<footer><div class="footer-brand"><span class="brand-surface"><img src="../assets/images/logo-white.webp" alt="Modern Group" width="598" height="115"></span></div><p>Modern Group is a commercial brand and is not a separate incorporated legal entity.<br>Contracts, certifications and legal obligations are held by the relevant operating company.</p><div><a href="../faq/index.html">FAQ</a><a href="../legal-notice/index.html">Legal</a><a href="../privacy/index.html">Privacy</a><a id="cookie-settings" href="#cookie-banner">Cookie Settings</a></div></footer>
+<aside id="cookie-banner" aria-label="Analytics cookies" hidden>
+  <p><span>Cookie Preferences</span>With your consent, we use analytics cookies to measure traffic and improve website performance. Learn more in our <a href="../privacy/index.html">Privacy Policy</a>.</p>
+  <div>
+    <button type="button" value="granted">Accept</button>
+    <button type="button" value="denied">Reject</button>
+  </div>
+</aside>
 </body>
 </html>

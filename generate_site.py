@@ -45,7 +45,14 @@ def header(title, depth, active=None):
 
 def footer(depth):
     r = lambda p: rel(p, depth)
-    return f'''<footer><div class="footer-brand"><span class="brand-surface"><img src="{r('assets/images/logo-white.webp')}" alt="Modern Group" width="598" height="115"></span></div><p>Modern Group is a commercial brand and is not a separate incorporated legal entity.<br>Contracts, certifications and legal obligations are held by the relevant operating company.</p><div><a href="{r('legal-notice/index.html')}">Legal</a><a href="{r('privacy/index.html')}">Privacy</a></div></footer>'''
+    return f'''<footer><div class="footer-brand"><span class="brand-surface"><img src="{r('assets/images/logo-white.webp')}" alt="Modern Group" width="598" height="115"></span></div><p>Modern Group is a commercial brand and is not a separate incorporated legal entity.<br>Contracts, certifications and legal obligations are held by the relevant operating company.</p><div><a href="{r('legal-notice/index.html')}">Legal</a><a href="{r('privacy/index.html')}">Privacy</a><a id="cookie-settings" href="#cookie-banner">Cookie Settings</a></div></footer>
+<aside id="cookie-banner" aria-label="Analytics cookies" hidden>
+  <p><span>Cookie Preferences</span>With your consent, we use analytics cookies to measure traffic and improve website performance. Learn more in our <a href="{r('privacy/index.html')}">Privacy Policy</a>.</p>
+  <div>
+    <button type="button" value="granted">Accept</button>
+    <button type="button" value="denied">Reject</button>
+  </div>
+</aside>'''
 
 def page(title, depth, active, hero_title, hero_sub, hero_img, content, desc=""):
     r = lambda p: rel(p, depth)
@@ -72,13 +79,35 @@ def page(title, depth, active, hero_title, hero_sub, hero_img, content, desc="")
     return f'''<!doctype html>
 <html lang="en">
 <head>
+  <!-- Google tag (gtag.js) with Consent Mode -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){{dataLayer.push(arguments);}}
+    gtag('consent', 'default', {{
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    }});
+    window.analyticsChoice = null;
+    try {{
+      window.analyticsChoice = localStorage.getItem('analyticsConsent');
+    }} catch {{}}
+    if (window.analyticsChoice === 'granted') {{
+      gtag('consent', 'update', {{analytics_storage: 'granted'}});
+    }}
+    gtag('js', new Date());
+    gtag('config', 'G-61N33EZK1K');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-61N33EZK1K"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{html.escape(title)}</title>
   <meta name="description" content="{html.escape(desc)}">
   <link rel="icon" href="{r('assets/images/favicon.ico')}">
-  <link rel="stylesheet" href="{r('assets/styles.css')}?v=static-navigation-1">
-  <script defer src="{r('assets/site.js')}?v=static-navigation-1"></script>{page_assets}
+  <link rel="stylesheet" href="{r('assets/styles.css')}?v=consent-1">
+  <script defer src="{r('assets/site.js')}?v=consent-1"></script>{page_assets}
 </head>
 <body class="{body_class}">
 {header(title.split(' | ')[0], depth, active)}
@@ -239,7 +268,7 @@ def legal_notice():
 
 def privacy():
     content = inner_hero("Privacy", "A concise statement for this informational corporate website.", "assets/images/mmec_birdview.webp", 1)
-    content += '''<section class="content-shell"><div class="legal-body"><h2>Information collected</h2><p>This website does not provide an account system. The contact form collects your name, email address, selected product line, project region and message, and sends them by email to jackie.jo@mdhichina.com to handle your enquiry. Enquiries are not saved in a website database. The server uses a temporary, hashed network identifier to limit repeated submissions; email records and hosting logs may be retained.</p><h2>Data use</h2><p>Any personal data submitted through contact forms or emails is used solely to respond to your enquiry and to route it to the relevant operating company. Data is not used for unrelated marketing without your consent.</p><h2>Retention</h2><p>Enquiry records are retained only as long as necessary to handle the request and satisfy applicable business or legal record-keeping requirements, typically for the duration of the related commercial relationship plus any statutory period.</p><h2>External links</h2><p>Company websites linked from this site (mdhiglobal.com, mmecglobal.com, m-energy.com) apply their own privacy policies and data practices.</p><h2>Server logs and analytics</h2><p>The hosting provider may process standard technical logs. Any analytics or cookie tools introduced before launch should be disclosed here and configured in accordance with applicable law.</p><h2>Contact</h2><p>For privacy questions related to a specific enquiry, please contact the operating company to which your enquiry was directed. For questions about this website, use the contact form or write to the site administrator.</p><h2>Cookies</h2><p>This site does not currently use non-essential cookies. If cookies or similar technologies are added, a cookie banner and detailed cookie notice should be implemented.</p></div></section>'''
+    content += '''<section class="content-shell"><div class="legal-body"><h2>Information collected</h2><p>This website does not provide an account system. The contact form collects your name, email address, selected product line, project region and message, and sends them by email to jackie.jo@mdhichina.com to handle your enquiry. Enquiries are not saved in a website database. The server uses a temporary, hashed network identifier to limit repeated submissions; email records and hosting logs may be retained.</p><h2>Data use</h2><p>Any personal data submitted through contact forms or emails is used solely to respond to your enquiry and to route it to the relevant operating company. Data is not used for unrelated marketing without your consent.</p><h2>Retention</h2><p>Enquiry records are retained only as long as necessary to handle the request and satisfy applicable business or legal record-keeping requirements, typically for the duration of the related commercial relationship plus any statutory period.</p><h2>External links</h2><p>Company websites linked from this site (mdhiglobal.com, mmecglobal.com, m-energy.com) apply their own privacy policies and data practices.</p><h2>Server logs and analytics</h2><p>The hosting provider may process standard technical logs. We use Google Analytics 4 to measure traffic. Analytics cookies are set only after you select Accept on the cookie banner.</p><h2>Contact</h2><p>For privacy questions related to a specific enquiry, please contact the operating company to which your enquiry was directed. For questions about this website, use the contact form or write to the site administrator.</p><h2>Cookies</h2><p>Google Analytics 4 uses cookies only with your consent. You can change your choice through Cookie Settings in the footer.</p></div></section>'''
     return page("Privacy | Modern Group", 1, None, "", "", "", content, "A concise statement for this informational corporate website.")
 
 # ---------- Write files ----------
