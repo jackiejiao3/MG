@@ -5,6 +5,20 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 def rel(path_from_page, depth):
     return ("../" * depth) + path_from_page
 
+def linkedin_link(depth, footer=False):
+    icon = rel("assets/images/linkedin.svg", depth)
+    label = "Follow us on LinkedIn" if footer else "Modern Group on LinkedIn"
+    extra = (
+        'Follow us on LinkedIn<svg width="17" height="17" viewBox="0 0 18 18" fill="none" '
+        'stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 15 15 3M4 3h11v11"/></svg>'
+        if footer else ""
+    )
+    return (
+        '<a class="linkedin-link" href="https://www.linkedin.com/company/modern-heavy-industries-group/" '
+        f'target="_blank" rel="noopener noreferrer" aria-label="{label} (opens in a new tab)">'
+        f'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="{icon}#linkedin"/></svg>{extra}</a>'
+    )
+
 def header(title, depth, active=None):
     r = lambda p: rel(p, depth)
     nav = [
@@ -41,11 +55,11 @@ def header(title, depth, active=None):
             )
         links.append(link)
     links = "".join(links)
-    return f'''<header class="site-header {'inner-header' if depth else ''}"><a class="brand" href="{r('index.html')}" aria-label="Modern Group home"><span class="brand-surface"><img src="{r('assets/images/logo-white.webp')}" alt="Modern Group" width="598" height="115"></span></a><button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="primary-nav" aria-expanded="false"><span></span><span></span><span></span></button><nav id="primary-nav" aria-label="Primary navigation">{links}</nav><div class="header-tools"><a class="header-cta" href="{r('contact/index.html')}">Start an enquiry</a></div></header>'''
+    return f'''<header class="site-header {'inner-header' if depth else ''}"><a class="brand" href="{r('index.html')}" aria-label="Modern Group home"><span class="brand-surface"><img src="{r('assets/images/logo-white.webp')}" alt="Modern Group" width="598" height="115"></span></a><button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="primary-nav" aria-expanded="false"><span></span><span></span><span></span></button><nav id="primary-nav" aria-label="Primary navigation">{links}</nav>{linkedin_link(depth)}<div class="header-tools"><a class="header-cta" href="{r('contact/index.html')}">Start an enquiry</a></div></header>'''
 
 def footer(depth):
     r = lambda p: rel(p, depth)
-    return f'''<footer><div class="footer-brand"><span class="brand-surface"><img src="{r('assets/images/logo-white.webp')}" alt="Modern Group" width="598" height="115"></span></div><p>Modern Group is a commercial brand and is not a separate incorporated legal entity.<br>Contracts, certifications and legal obligations are held by the relevant operating company.</p><div><a href="{r('legal-notice/index.html')}">Legal</a><a href="{r('privacy/index.html')}">Privacy</a><a id="cookie-settings" href="#cookie-banner">Cookie Settings</a></div></footer>
+    return f'''<footer><div class="footer-brand"><span class="brand-surface"><img src="{r('assets/images/logo-white.webp')}" alt="Modern Group" width="598" height="115"></span>{linkedin_link(depth, footer=True)}</div><p>Modern Group is a commercial brand and is not a separate incorporated legal entity.<br>Contracts, certifications and legal obligations are held by the relevant operating company.</p><div><a href="{r('legal-notice/index.html')}">Legal</a><a href="{r('privacy/index.html')}">Privacy</a><a id="cookie-settings" href="#cookie-banner">Cookie Settings</a></div></footer>
 <aside id="cookie-banner" aria-label="Analytics cookies" hidden>
   <p><span>Cookie Preferences</span>With your consent, we use analytics cookies to measure traffic and improve website performance. Learn more in our <a href="{r('privacy/index.html')}">Privacy Policy</a>.</p>
   <div>
@@ -106,7 +120,7 @@ def page(title, depth, active, hero_title, hero_sub, hero_img, content, desc="")
   <title>{html.escape(title)}</title>
   <meta name="description" content="{html.escape(desc)}">
   <link rel="icon" href="{r('assets/images/favicon.ico')}">
-  <link rel="stylesheet" href="{r('assets/styles.css')}?v=consent-1">
+  <link rel="stylesheet" href="{r('assets/styles.css')}?v=linkedin-1">
   <script defer src="{r('assets/site.js')}?v=consent-1"></script>{page_assets}
 </head>
 <body class="{body_class}">
@@ -226,7 +240,7 @@ def profile(slug, code, legal, role, location, desc, scope, facts, img, image_al
             value = f'<a href="{official_url(code)}" target="_blank" rel="noopener">{value}</a>'
         content += f'<div><span>{label}</span><strong>{value}</strong></div>'
     content += f'''</div><h3>Core manufacturing scope</h3><p>{scope}</p></div></section>'''
-    return page(f"{code} | Modern Group", depth, None, "", "", "", content, f"{legal} — {role}.").replace("assets/styles.css", "assets/styles.css?v=company-website-link")
+    return page(f"{code} | Modern Group", depth, None, "", "", "", content, f"{legal} — {role}.")
 
 def official_url(code):
     return {"MDHI":"https://mdhiglobal.com","MMEC":"https://mmecglobal.com","MEEM":"https://m-energy.com"}[code]

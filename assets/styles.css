@@ -408,7 +408,7 @@ body { font-size: 17px; }
   padding-bottom: 6px;
   border-bottom: 1px solid var(--gold);
 }
-.header-tools { flex: 0 0 auto; margin-left: 6px; }
+.header-tools { flex: 0 0 auto; }
 .header-cta { padding: 13px 18px; font-size: 16px; }
 .menu-toggle {
   display: none;
@@ -1516,4 +1516,54 @@ main :is(p, dd) { text-wrap: pretty; }
     gap: 16px;
   }
   #cookie-banner button { min-width: 0; }
+}
+
+/* Keep LinkedIn visible independently of the collapsible menu and enquiry CTA. */
+.linkedin-link {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  transition: color .2s;
+}
+.linkedin-link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.site-header .linkedin-link { color: var(--white); }
+.site-header .linkedin-link:is(:hover, :focus-visible) { color: var(--gold); }
+.footer-brand { flex-wrap: wrap; }
+.footer-brand .linkedin-link {
+  margin: 0 0 0 auto;
+  max-width: 100%;
+  gap: 12px;
+  color: var(--gold);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.footer-brand .linkedin-link:is(:hover, :focus-visible) { color: var(--white); }
+
+@media (min-width: 901px) and (max-width: 1540px) {
+  .site-header { gap: 10px; padding-inline: 2.5vw; }
+  .site-header nav, .header-cta { font-size: clamp(14px, 1.13vw, 16px); }
+  .site-header nav { gap: 14px; }
+  .header-cta { padding-inline: 14px; }
+}
+@media (min-width: 901px) and (max-width: 1070px) {
+  .site-header { gap: 8px; padding-inline: 1.5vw; }
+  .site-header nav { gap: 10px; font-size: min(1.45vw, 14px); letter-spacing: normal; }
+  .brand img { width: 150px; }
+}
+@media (max-width: 900px) {
+  .site-header { gap: 12px; }
+  .site-header .linkedin-link { margin-left: auto; }
+  .site-header .menu-toggle { order: 1; margin-left: 0; }
+  .site-header:not(.nav-enhanced) #primary-nav { order: 2; }
+  .site-header .brand img { max-width: 42vw; }
+  .site-header .linkedin-link svg { width: 22px; height: 22px; }
+}
+@media (max-width: 560px) {
+  .footer-brand { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .footer-brand .linkedin-link { margin-left: 0; font-size: 16px; }
 }
