@@ -5,8 +5,8 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 def rel(path_from_page, depth):
     return ("../" * depth) + path_from_page
 
-def linkedin_link(depth, footer=False):
-    icon = rel("assets/images/linkedin.svg", depth)
+def linkedin_link(footer=False):
+    icon = '<path fill="currentColor" fill-rule="evenodd" d="M22.23 0H1.77C.79 0 0 .774 0 1.73v20.54C0 23.225.79 24 1.77 24h20.46c.98 0 1.77-.775 1.77-1.73V1.73C24 .774 23.21 0 22.23 0zM7.12 20.45H3.56V9h3.56v11.45zM5.34 7.43a2.064 2.064 0 1 1 0-4.128 2.064 2.064 0 0 1 0 4.128zM20.45 20.45h-3.56v-5.57c0-1.327-.023-3.035-1.85-3.035-1.854 0-2.14 1.447-2.14 2.94v5.665H9.35V9h3.41v1.565h.048c.475-.9 1.636-1.85 3.367-1.85 3.605 0 4.275 2.373 4.275 5.46v6.275z"/>'
     label = "Follow us on LinkedIn" if footer else "Modern Group on LinkedIn"
     extra = (
         'Follow us on LinkedIn<svg width="17" height="17" viewBox="0 0 18 18" fill="none" '
@@ -16,7 +16,7 @@ def linkedin_link(depth, footer=False):
     return (
         '<a class="linkedin-link" href="https://www.linkedin.com/company/modern-heavy-industries-group/" '
         f'target="_blank" rel="noopener noreferrer" aria-label="{label} (opens in a new tab)">'
-        f'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="{icon}#linkedin"/></svg>{extra}</a>'
+        f'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">{icon}</svg>{extra}</a>'
     )
 
 def header(title, depth, active=None):
@@ -55,11 +55,11 @@ def header(title, depth, active=None):
             )
         links.append(link)
     links = "".join(links)
-    return f'''<header class="site-header {'inner-header' if depth else ''}"><a class="brand" href="{r('index.html')}" aria-label="Modern Group home"><span class="brand-surface"><img src="{r('assets/images/logo-white.webp')}" alt="Modern Group" width="598" height="115"></span></a><button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="primary-nav" aria-expanded="false"><span></span><span></span><span></span></button><nav id="primary-nav" aria-label="Primary navigation">{links}</nav>{linkedin_link(depth)}<div class="header-tools"><a class="header-cta" href="{r('contact/index.html')}">Start an enquiry</a></div></header>'''
+    return f'''<header class="site-header {'inner-header' if depth else ''}"><a class="brand" href="{r('index.html')}" aria-label="Modern Group home"><span class="brand-surface"><img src="{r('assets/images/logo-white.webp')}" alt="Modern Group" width="598" height="115"></span></a><button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="primary-nav" aria-expanded="false"><span></span><span></span><span></span></button><nav id="primary-nav" aria-label="Primary navigation">{links}</nav>{linkedin_link()}<div class="header-tools"><a class="header-cta" href="{r('contact/index.html')}">Start an enquiry</a></div></header>'''
 
 def footer(depth):
     r = lambda p: rel(p, depth)
-    return f'''<footer><div class="footer-brand"><span class="brand-surface"><img src="{r('assets/images/logo-white.webp')}" alt="Modern Group" width="598" height="115"></span>{linkedin_link(depth, footer=True)}</div><p>Modern Group is a commercial brand and is not a separate incorporated legal entity.<br>Contracts, certifications and legal obligations are held by the relevant operating company.</p><div><a href="{r('legal-notice/index.html')}">Legal</a><a href="{r('privacy/index.html')}">Privacy</a><a id="cookie-settings" href="#cookie-banner">Cookie Settings</a></div></footer>
+    return f'''<footer><div class="footer-brand"><span class="brand-surface"><img src="{r('assets/images/logo-white.webp')}" alt="Modern Group" width="598" height="115"></span>{linkedin_link(footer=True)}</div><p>Modern Group is a commercial brand and is not a separate incorporated legal entity.<br>Contracts, certifications and legal obligations are held by the relevant operating company.</p><div><a href="{r('legal-notice/index.html')}">Legal</a><a href="{r('privacy/index.html')}">Privacy</a><a id="cookie-settings" href="#cookie-banner">Cookie Settings</a></div></footer>
 <aside id="cookie-banner" aria-label="Analytics cookies" hidden>
   <p><span>Cookie Preferences</span>With your consent, we use analytics cookies to measure traffic and improve website performance. Learn more in our <a href="{r('privacy/index.html')}">Privacy Policy</a>.</p>
   <div>
